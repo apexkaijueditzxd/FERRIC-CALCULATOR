@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-rust-50: #fff4ee;
+  --color-rust-100: #ffe3d3;
+  --color-rust-200: #ffc4a6;
+  --color-rust-300: #ff9b70;
+  --color-rust-400: #ff7440;
+  --color-rust-500: #f2542d;
+  --color-rust-600: #d63c14;
+  --color-rust-700: #ad2e10;
+  --color-rust-800: #832511;
+  --color-rust-900: #5a1a0d;
+
+  --color-iron-950: #0b0908;
+  --color-iron-900: #14100d;
+  --color-iron-800: #1c1613;
+  --color-iron-700: #261e19;
+  --color-iron-600: #33271f;
+
+  --animate-rise: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-flicker: flicker 2.6s ease-in-out infinite;
+  --animate-pop: pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      opacity: 0.35;
+      transform: translateY(3px) scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-iron-950);
+    color: #e7e5e4;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(242, 84, 45, 0.35);
+    color: #fff7ed;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 26px rgba(255, 116, 64, 0.45);
+  }
+}

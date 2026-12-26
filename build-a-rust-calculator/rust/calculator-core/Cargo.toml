@@ -1,0 +1,17 @@
+[package]
+name = "calculator-core"
+version = "1.2.0"
+edition = "2021"
+description = "Ferric Calc expression engine — a dependency-free Rust calculator core compiled to WebAssembly."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
